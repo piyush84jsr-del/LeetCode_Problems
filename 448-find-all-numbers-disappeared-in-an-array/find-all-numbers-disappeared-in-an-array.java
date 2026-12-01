@@ -4,25 +4,18 @@ class Solution {
 
         ArrayList<Integer> m = new ArrayList<>();
 
-        Arrays.sort(nums);
-
-        int k = 1;
-
         for (int i = 0; i < nums.length; i++) {
+            int index = Math.abs(nums[i]) - 1;
 
-            if (nums[i] == k) {
-                k++;
-            }
-            else if (nums[i] > k) {
-                m.add(k);
-                k++;
-                i--;
+            if (nums[index] > 0) {
+                nums[index] = -nums[index];
             }
         }
 
-        while (k <= nums.length) {
-            m.add(k);
-            k++;
+        for (int i = 0; i < nums.length; i++) {
+            if (nums[i] > 0) {
+                m.add(i + 1);
+            }
         }
 
         return m;
